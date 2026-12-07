@@ -1,0 +1,58 @@
+# ==========================================
+# Canon Wireless Print (.gitignore)
+# ==========================================
+
+# --- Python & FastAPI Backend ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime uploads, logs & local data
+backend/uploads/*
+canon-print-bridge/uploads/*
+canon-print-bridge/logs/*
+canon-print-bridge/data/*
+canon-print-bridge/config.json
+temp/
+*.log
+*.tmp
+
+# --- Android & Gradle Build Artifacts ---
+android-app/.gradle/
+android-app/.kotlin/
+android-app/build/
+android-app/app/build/
+**/build/
+android-app/local.properties
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.keystore
+*.jks
+android-app/.cxx/
+android-app/captures/
+
+# --- IDE & Editors ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# --- OS & Archive / Scratch Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+py -3.11*

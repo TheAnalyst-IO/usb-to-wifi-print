@@ -1,0 +1,28 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8765,
+    "restrict_local_network": true
+  },
+  "security": {
+    "pairing_pin": "1234",
+    "token_expiry_hours": 720,
+    "max_upload_mb": 50
+  },
+  "printer": {
+    "default_printer_override": "",
+    "canon_keywords": [
+      "canon g2010",
+      "g2010 series",
+      "canon g2000",
+      "pixma g2010",
+      "canon"
+    ]
+  },
+  "storage": {
+    "uploads_dir": "uploads",
+    "logs_dir": "logs",
+    "temp_file_retention_minutes": 60,
+    "max_job_history": 100
+  }
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Canon Wireless Print</string>
+    <string name="server_default_ip">192.168.1.37</string>
+    <string name="server_default_port">8765</string>
+</resources>

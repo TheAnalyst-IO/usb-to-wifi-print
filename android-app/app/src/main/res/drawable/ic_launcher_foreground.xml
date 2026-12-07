@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Wi-Fi Waves Symbol centered above printer (origin (54, 38)) -->
+    <!-- Wi-Fi Dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,41m-3,0a3,3 0 1,1 6,0a3,3 0 1,1 -6,0" />
+
+    <!-- Inner Wi-Fi Arc -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M46.5,35 A10.5,10.5 0 0,1 61.5,35" />
+
+    <!-- Outer Wi-Fi Arc -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M40.5,29 A19,19 0 0,1 67.5,29" />
+
+    <!-- Paper Sheet in Input Tray (top of printer) -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M38,47 L70,47 A2,2 0 0,1 72,49 L72,58 L36,58 L36,49 A2,2 0 0,1 38,47 Z" />
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M42,51 L66,51 M42,54 L60,54" />
+
+    <!-- Main Printer Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,57 L80,57 A4,4 0 0,1 84,61 L84,77 A4,4 0 0,1 80,81 L28,81 A4,4 0 0,1 24,77 L24,61 A4,4 0 0,1 28,57 Z" />
+
+    <!-- Power / Status LED -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M78,63m-1.5,0a1.5,1.5 0 1,1 3,0a1.5,1.5 0 1,1 -3,0" />
+
+    <!-- Paper Exit Slot -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M34,66 L74,66 A1.5,1.5 0 0,1 75.5,67.5 L75.5,72.5 A1.5,1.5 0 0,1 74,74 L34,74 A1.5,1.5 0 0,1 32.5,72.5 L32.5,67.5 A1.5,1.5 0 0,1 34,66 Z" />
+
+    <!-- Output Paper Sheet Emerging -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M38,70 L70,70 A1.5,1.5 0 0,1 71.5,71.5 L71.5,84 A1.5,1.5 0 0,1 70,85.5 L38,85.5 A1.5,1.5 0 0,1 36.5,84 L36.5,71.5 A1.5,1.5 0 0,1 38,70 Z" />
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M42,75 L66,75 M42,79 L58,79" />
+
+</vector>

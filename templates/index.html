@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Canon PIXMA G2010 — Wireless Mobile Print Server</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">🖨️</div>
+            <div class="brand-title">Canon PIXMA G2010</div>
+            <span class="brand-badge">Wi-Fi Print</span>
+        </div>
+        <div class="server-info-bar">
+            <div id="canon-status-badge" class="status-pill">
+                <span class="dot offline"></span> Checking Printer...
+            </div>
+            <div class="status-pill">
+                <span>🌐 Server: {{ host_ip }}:{{ port }}</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Canon Offline / Notice Banner -->
+    <div id="canon-offline-alert" class="alert alert-warning" style="display: none;">
+        <div>
+            <strong>Canon G2010 Not Detected on USB:</strong><br>
+            Please check that your Canon printer is connected to your Windows laptop via USB and the power button is turned ON. You may still select any other installed Windows printer below.
+        </div>
+    </div>
+
+    <!-- 1. Document Upload Card -->
+    <div class="card">
+        <div class="card-title">
+            <span>1. Select Document or Photo</span>
+        </div>
+
+        <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.txt" style="display: none;">
+
+        <div id="dropzone" class="dropzone">
+            <div class="dropzone-icon">📄</div>
+            <div class="dropzone-text">Tap to Choose File or Photo</div>
+            <div class="dropzone-hint">or drag & drop here (Max 50 MB)</div>
+            <div class="format-tags">
+                <span class="tag">PDF</span>
+                <span class="tag">JPG</span>
+                <span class="tag">PNG</span>
+                <span class="tag">WEBP</span>
+                <span class="tag">TXT</span>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div id="preview-container" class="preview-container">
+            <div class="file-info-header">
+                <div class="file-meta">
+                    <span id="file-name" class="file-name">document.pdf</span>
+                    <span id="file-specs" class="file-specs">PDF • 1.2 MB • 3 pages</span>
+                </div>
+                <button type="button" id="btn-remove-file" class="btn-remove-file" title="Change file">✕</button>
+            </div>
+
+            <div class="carousel-wrapper">
+                <button type="button" id="prev-page" class="carousel-nav prev" style="visibility: hidden;">‹</button>
+                <img id="preview-image" class="preview-img" alt="Document Preview" src="">
+                <button type="button" id="next-page" class="carousel-nav next" style="visibility: hidden;">›</button>
+            </div>
+            <div id="page-indicator" class="page-indicator">Page 1 of 1</div>
+        </div>
+    </div>
+
+    <!-- 2. Print Configuration Card -->
+    <div class="card">
+        <div class="card-title">
+            <span>2. Printer & Page Settings</span>
+            <button type="button" id="btn-refresh-printers" class="btn-secondary" style="font-size: 11px; padding: 4px 8px;">
+                🔄 Refresh
+            </button>
+        </div>
+
+        <!-- Printer Selector -->
+        <div class="form-group">
+            <label class="form-label" for="printer-select">Destination Printer</label>
+            <div style="display: flex; gap: 8px;">
+                <select id="printer-select" class="select-control">
+                    <option value="">Detecting Windows printers...</option>
+                </select>
+                <button type="button" id="btn-set-default" class="btn-secondary" style="white-space: nowrap;">
+                    Set Default
+                </button>
+            </div>
+        </div>
+
+        <!-- Copies -->
+        <div class="form-group">
+            <label class="form-label">Number of Copies</label>
+            <div class="stepper">
+                <button type="button" id="copies-minus" class="stepper-btn">−</button>
+                <input type="number" id="copies-input" class="stepper-value" value="1" min="1" max="99">
+                <button type="button" id="copies-plus" class="stepper-btn">+</button>
+            </div>
+        </div>
+
+        <!-- Orientation -->
+        <div class="form-group">
+            <label class="form-label">Orientation</label>
+            <div class="segmented-control" data-option="orientation">
+                <button type="button" class="segmented-btn active" data-value="portrait">
+                    📄 Portrait
+                </button>
+                <button type="button" class="segmented-btn" data-value="landscape">
+                    📑 Landscape
+                </button>
+            </div>
+        </div>
+
+        <!-- Color Mode -->
+        <div class="form-group">
+            <label class="form-label">Color Mode</label>
+            <div class="segmented-control" data-option="color_mode">
+                <button type="button" class="segmented-btn active" data-value="color">
+                    🎨 Color
+                </button>
+                <button type="button" class="segmented-btn" data-value="grayscale">
+                    ⬛ Grayscale / B&W
+                </button>
+            </div>
+        </div>
+
+        <!-- Paper Size -->
+        <div class="form-group">
+            <label class="form-label">Paper Size</label>
+            <div class="segmented-control" data-option="paper_size">
+                <button type="button" class="segmented-btn active" data-value="a4">
+                    A4 (210 × 297 mm)
+                </button>
+                <button type="button" class="segmented-btn" data-value="letter">
+                    Letter (8.5 × 11 in)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Actions Card -->
+    <div class="card" style="border: none; background: transparent; padding: 0;">
+        <button type="button" id="btn-print" class="btn-print" disabled>
+            <span>🖨️</span>
+            <span>Print Document</span>
+        </button>
+
+        <div style="text-align: center; margin-top: 14px;">
+            <button type="button" id="btn-test-page" class="btn-secondary">
+                🧪 Print Alignment Test Page
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. Mobile Quick Connect & QR Code Card -->
+    <div class="card" style="margin-top: 24px;">
+        <div class="card-title">
+            <span>📱 Connect Another Android Phone</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); text-align: center;">
+            Point your Android camera at the QR code below while on the same Wi-Fi network:
+        </p>
+
+        <div class="qr-container">
+            <img src="{{ qr_code_data_url }}" alt="Server QR Code">
+            <span class="qr-caption">{{ server_url }}</span>
+        </div>
+
+        <div style="font-size: 12px; color: #94a3b8; line-height: 1.6; margin-top: 10px;">
+            <strong>Quick Tips:</strong>
+            <ul style="padding-left: 18px; margin-top: 4px;">
+                <li>Ensure Android phone is on the same Wi-Fi network as this laptop.</li>
+                <li>Tap <strong>⋮</strong> in Chrome on Android and select <strong>"Add to Home screen"</strong> to use as a native app icon.</li>
+                <li>All documents print through the laptop's Windows Print Spooler directly to the Canon G2010 over USB.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Progress & Status Modal -->
+<div id="progress-modal" class="modal-overlay">
+    <div class="modal">
+        <div id="modal-spinner" class="spinner"></div>
+        <div id="modal-title" class="modal-title">Processing</div>
+        <div id="modal-desc" class="modal-desc">Please wait while your document is spooled...</div>
+        <button type="button" id="modal-close-btn" class="btn-secondary" style="display: none; padding: 10px 24px;">
+            Close
+        </button>
+    </div>
+</div>
+
+<footer>
+    <div>Canon PIXMA G2010 Windows Spooler Print Server</div>
+    <div style="font-size: 11px; margin-top: 2px;">Local Network Only • Private IP Protected</div>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
